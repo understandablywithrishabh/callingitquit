@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Chhod Du Ya Nahi? — Understandably with Rishabh</title>
+  <meta name="description" content="A free 12-question quiz based on Theory X/Y and Maslow's Hierarchy. Get a practical, honest answer — not just quit or stay, but exactly what to do next." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a0f1e;
+      --navy-mid: #111827;
+      --navy-light: #1a2540;
+      --navy-border: #1e2d4a;
+      --red: #c0392b;
+      --red-bright: #e74c3c;
+      --red-dim: #7d1f15;
+      --gold: #f0a500;
+      --white: #f0f4ff;
+      --white-dim: #8892a4;
+      --white-faint: #2a3550;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      min-height: 100vh;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* Hero header */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #0a0f1e 0%, #1a0a0a 50%, #0a0f1e 100%);
+      border-bottom: 1px solid var(--navy-border);
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%; transform: translateX(-50%);
+      width: 500px; height: 300px;
+      background: radial-gradient(ellipse, rgba(192,57,43,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: 'QUIT?';
+      position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(120px, 30vw, 220px);
+      color: rgba(192,57,43,0.06);
+      letter-spacing: 0.05em;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .channel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(192,57,43,0.15);
+      border: 1px solid rgba(192,57,43,0.3);
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+
+    .channel-pill::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--red-bright);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 10vw, 72px);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .hero h1 span {
+      color: var(--red-bright);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--white-dim);
+      max-width: 420px;
+      margin: 0.75rem auto 0;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* Framework cards */
+    .fw-strip {
+      display: flex;
+      gap: 1px;
+      background: var(--navy-border);
+      border-bottom: 1px solid var(--navy-border);
+    }
+
+    .fw-item {
+      flex: 1;
+      background: var(--navy-mid);
+      padding: 1rem 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fw-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+
+    .fw-item.blue::before { background: #3b82f6; }
+    .fw-item.red::before { background: var(--red-bright); }
+
+    .fw-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      margin-bottom: 4px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .fw-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+
+    .fw-item.blue .fw-name { color: #93c5fd; }
+    .fw-item.red .fw-name { color: #fca5a5; }
+
+    .fw-desc {
+      font-size: 11px;
+      color: var(--white-dim);
+      line-height: 1.5;
+    }
+
+    /* Main content */
+    .page-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Progress */
+    .progress-wrap { margin-bottom: 1.75rem; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .progress-section {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .progress-counter {
+      font-size: 11px;
+      color: var(--white-dim);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .progress-track {
+      height: 2px;
+      background: var(--navy-border);
+      border-radius: 99px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 2px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--red-bright) 100%);
+      border-radius: 99px;
+      transition: width 0.4s ease;
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      right: 0; top: -3px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--red-bright);
+      box-shadow: 0 0 8px var(--red-bright);
+    }
+
+    /* Maslow visual */
+    .maslow-card {
+      background: var(--navy-mid);
+      border: 1px solid var(--navy-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .maslow-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 1rem;
+    }
+
+    .pyramid { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+
+    .py-row {
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 4px;
+      font-size: 11px; font-weight: 600;
+      color: rgba(255,255,255,0.9);
+      height: 30px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .pyramid-note {
+      font-size: 11px;
+      color: var(--white-dim);
+      text-align: center;
+      margin-top: 10px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* Question card */
+    .q-card {
+      background: var(--navy-mid);
+      border: 1px solid var(--navy-border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .q-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--red-dim), transparent);
+    }
+
+    .q-section {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .options { display: flex; flex-direction: column; gap: 8px; }
+
+    .opt-btn {
+      background: var(--navy);
+      border: 1px solid var(--navy-border);
+      border-radius: 8px;
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 14px;
+      color: var(--white-dim);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.4;
+      font-family: 'DM Sans', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .opt-btn::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--red-bright);
+      transform: scaleY(0);
+      transition: transform 0.15s ease;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--navy-light);
+      color: var(--white);
+      background: var(--navy-light);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--red-bright);
+      background: rgba(192,57,43,0.1);
+      color: var(--white);
+    }
+
+    .opt-btn.selected::before {
+      transform: scaleY(1);
+    }
+
+    /* Nav */
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      border: 1px solid var(--navy-border);
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-size: 13px;
+      background: transparent;
+      color: var(--white-dim);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .btn:hover { background: var(--navy-light); color: var(--white); }
+    .btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover { background: var(--red-bright); border-color: var(--red-bright); color: #fff; }
+
+    /* Result */
+    .result-wrap { animation: fadeUp 0.4s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-card {
+      background: var(--navy-mid);
+      border: 1px solid var(--navy-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .result-header {
+      padding: 2rem;
+      border-bottom: 1px solid var(--navy-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(192,57,43,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .result-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--navy-border);
+    }
+
+    .result-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .result-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(24px, 5vw, 34px);
+      letter-spacing: 0.03em;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .result-body {
+      font-size: 14px;
+      color: var(--white-dim);
+      line-height: 1.75;
+    }
+
+    /* Action steps */
+    .result-body-wrap { padding: 1.75rem 2rem; border-bottom: 1px solid var(--navy-border); }
+
+    .steps-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 1rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--white-faint);
+    }
+
+    .step:last-child { border-bottom: none; }
+
+    .step-num {
+      width: 24px; height: 24px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+      flex-shrink: 0; margin-top: 1px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .step-text { font-size: 14px; color: var(--white-dim); line-height: 1.55; }
+
+    /* Breakdown */
+    .breakdown { padding: 1.75rem 2rem; border-bottom: 1px solid var(--navy-border); }
+
+    .breakdown-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 1.25rem;
+    }
+
+    .meter-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .meter-name { width: 120px; font-size: 12px; color: var(--white-dim); flex-shrink: 0; font-family: 'DM Mono', monospace; }
+    .meter-track { flex: 1; background: var(--navy); height: 4px; border-radius: 99px; }
+    .meter-fill { height: 4px; border-radius: 99px; transition: width 1s ease; }
+    .meter-val { font-size: 11px; color: var(--white-dim); width: 32px; text-align: right; flex-shrink: 0; font-family: 'DM Mono', monospace; }
+
+    /* Footer of result */
+    .result-footer { padding: 1.5rem 2rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--navy-border);
+      font-size: 12px;
+      color: var(--white-dim);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .page-footer a { color: var(--red-bright); text-decoration: none; }
+    .page-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 480px) {
+      .hero { padding: 2rem 1rem 2rem; }
+      .q-card, .result-header, .result-body-wrap, .breakdown, .result-footer { padding: 1.25rem; }
+      .fw-strip { flex-direction: column; }
+      .meter-name { width: 90px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="channel-pill">Understandably with Rishabh</div>
+  <h1>Job Chhod Du<br><span>Ya Nahi?</span></h1>
+  <p class="hero-sub">12 questions. Rooted in Theory X/Y and Maslow's Hierarchy. One specific answer — not just "quit" or "stay."</p>
+</div>
+
+<!-- Framework strip -->
+<div class="fw-strip">
+  <div class="fw-item blue">
+    <div class="fw-label">Framework 01</div>
+    <div class="fw-name">Theory X / Theory Y</div>
+    <div class="fw-desc">Douglas McGregor, MIT — 1950</div>
+  </div>
+  <div class="fw-item red">
+    <div class="fw-label">Framework 02</div>
+    <div class="fw-name">Maslow's Hierarchy</div>
+    <div class="fw-desc">Abraham Maslow — 1943</div>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="page-wrap">
+
+  <!-- Quiz view -->
+  <div id="quiz-view">
+
+    <!-- Maslow pyramid mid-quiz -->
+    <div class="maslow-card" id="maslow-visual" style="display:none;">
+      <div class="maslow-label">Maslow's Hierarchy — where are you stuck?</div>
+      <div class="pyramid">
+        <div class="py-row" id="py5" style="width:52%; background:#6d28d9;">SELF-ACTUALISATION</div>
+        <div class="py-row" id="py4" style="width:64%; background:#1d4ed8;">ESTEEM</div>
+        <div class="py-row" id="py3" style="width:76%; background:#065f46;">BELONGING</div>
+        <div class="py-row" id="py2" style="width:88%; background:#92400e;">SAFETY</div>
+        <div class="py-row" id="py1" style="width:100%; background:#991b1b;">PHYSIOLOGICAL</div>
+      </div>
+      <div class="pyramid-note">Next questions evaluate each level from the bottom up</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-section" id="section-label">Management style</span>
+        <span class="progress-counter" id="q-counter">01 / 12</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+    </div>
+
+    <div id="q-container"></div>
+
+    <div class="nav-row">
+      <button class="btn" id="prev-btn" onclick="nav(-1)" disabled>← Back</button>
+      <button class="btn btn-primary" id="next-btn" onclick="nav(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- Result view -->
+  <div id="result-view" style="display:none;">
+    <div class="result-wrap">
+      <div class="result-card">
+        <div class="result-header">
+          <div class="result-icon" id="result-icon"></div>
+          <div class="result-badge" id="result-badge"></div>
+          <div class="result-title" id="result-title"></div>
+          <div class="result-body" id="result-body"></div>
+        </div>
+
+        <div class="result-body-wrap">
+          <div class="steps-label">Your next 3 moves</div>
+          <div id="steps-container"></div>
+        </div>
+
+        <div class="breakdown">
+          <div class="breakdown-label">Score breakdown</div>
+          <div class="meter-row">
+            <span class="meter-name">Mgmt style</span>
+            <div class="meter-track"><div class="meter-fill" id="m-mgmt" style="background:#3b82f6;width:0%"></div></div>
+            <span class="meter-val" id="v-mgmt"></span>
+          </div>
+          <div class="meter-row">
+            <span class="meter-name">Fin. safety</span>
+            <div class="meter-track"><div class="meter-fill" id="m-safety" style="background:#10b981;width:0%"></div></div>
+            <span class="meter-val" id="v-safety"></span>
+          </div>
+          <div class="meter-row">
+            <span class="meter-name">Belonging</span>
+            <div class="meter-track"><div class="meter-fill" id="m-belong" style="background:#ec4899;width:0%"></div></div>
+            <span class="meter-val" id="v-belong"></span>
+          </div>
+          <div class="meter-row">
+            <span class="meter-name">Recognition</span>
+            <div class="meter-track"><div class="meter-fill" id="m-recog" style="background:#f59e0b;width:0%"></div></div>
+            <span class="meter-val" id="v-recog"></span>
+          </div>
+          <div class="meter-row">
+            <span class="meter-name">Growth</span>
+            <div class="meter-track"><div class="meter-fill" id="m-growth" style="background:#8b5cf6;width:0%"></div></div>
+            <span class="meter-val" id="v-growth"></span>
+          </div>
+        </div>
+
+        <div class="result-footer">
+          <button class="btn" onclick="restart()">↺ Retake quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    Based on <em>"Be Practical"</em> &nbsp;·&nbsp;
+    <a href="https://youtu.be/kHUjH9adi3g" target="_blank">Watch the full video →</a>
+  </div>
+
+</div>
+
+<script>
+  var SECTION_LABELS = {
+    mgmt: "Management style",
+    safety: "Financial safety",
+    belonging: "Belonging",
+    recognition: "Recognition",
+    growth: "Growth & purpose"
+  };
+
+  var questions = [
+    { cat: "mgmt", text: "Your manager assigns you a task and then...", opts: [
+      { txt: "Tells you the goal and trusts you to figure out how", score: 0 },
+      { txt: "Gives guidance but checks in occasionally", score: 1 },
+      { txt: "Micromanages every step and second-guesses your calls", score: 2 },
+      { txt: "Doesn't assign tasks — you're just invisible", score: 2 }
+    ]},
+    { cat: "mgmt", text: "How does your company view employees who speak up with new ideas?", opts: [
+      { txt: "Encouraged — people are rewarded for initiative", score: 0 },
+      { txt: "Tolerated, but rarely acted upon", score: 1 },
+      { txt: "Ignored or quietly punished", score: 2 },
+      { txt: "There's no real channel to speak up", score: 2 }
+    ]},
+    { cat: "mgmt", text: "When you make a mistake, your organization's typical reaction is:", opts: [
+      { txt: "Root cause analysis — fix the system, not blame the person", score: 0 },
+      { txt: "A conversation, but primarily about accountability", score: 1 },
+      { txt: "Direct blame, sometimes publicly", score: 2 },
+      { txt: "It goes on record and is brought up in appraisals", score: 2 }
+    ]},
+    { cat: "safety", text: "If you left your job tomorrow with no offer in hand, how long could you sustain your current lifestyle?", opts: [
+      { txt: "12+ months — I have solid savings", score: 0 },
+      { txt: "6–12 months", score: 0 },
+      { txt: "3–6 months", score: 1 },
+      { txt: "Less than 3 months", score: 2 }
+    ]},
+    { cat: "safety", text: "Do you have concrete alternatives lined up (offers, clients, a business plan with revenue)?", opts: [
+      { txt: "Yes — I have real options ready to act on", score: 0 },
+      { txt: "Partially — some conversations, but nothing confirmed", score: 1 },
+      { txt: "No, but I'm confident I'd find something quickly", score: 1 },
+      { txt: "No, and I'm not sure what I'd do next", score: 2 }
+    ]},
+    { cat: "belonging", text: "How do you feel on Sunday nights thinking about work the next day?", opts: [
+      { txt: "Mostly neutral or even looking forward to it", score: 0 },
+      { txt: "Mild dread — nothing specific, just a heaviness", score: 1 },
+      { txt: "Strong anxiety or low-grade misery", score: 2 },
+      { txt: "I actively dread it — it affects my sleep", score: 2 }
+    ]},
+    { cat: "belonging", text: "Your relationship with your immediate colleagues is:", opts: [
+      { txt: "Genuine — people I'd call even outside of work", score: 0 },
+      { txt: "Cordial and respectful, but transactional", score: 1 },
+      { txt: "Mostly distant — I don't feel connected to anyone", score: 1 },
+      { txt: "Actively toxic or political", score: 2 }
+    ]},
+    { cat: "recognition", text: "When you deliver strong results, what typically happens?", opts: [
+      { txt: "Visible recognition — in reviews, team meetings, or promotions", score: 0 },
+      { txt: "A quiet thank you from my manager", score: 1 },
+      { txt: "Nothing — it's expected and unremarked", score: 2 },
+      { txt: "Someone else takes credit", score: 2 }
+    ]},
+    { cat: "recognition", text: "How does your current role use your actual strengths?", opts: [
+      { txt: "Heavily — my best skills are central to my work", score: 0 },
+      { txt: "Partially — some of it, but a lot is just admin", score: 1 },
+      { txt: "Very little — I feel like I'm in the wrong role", score: 2 },
+      { txt: "I've stopped thinking about it", score: 2 }
+    ]},
+    { cat: "growth", text: "Where do you see yourself in this organization two years from now?", opts: [
+      { txt: "Clearly moving forward — there's a path and momentum", score: 0 },
+      { txt: "Probably the same place — stable but flat", score: 1 },
+      { txt: "I genuinely can't see a path upward here", score: 2 },
+      { txt: "I try not to think that far ahead in this place", score: 2 }
+    ]},
+    { cat: "growth", text: "In the last 12 months, how much have you grown professionally?", opts: [
+      { txt: "Significantly — new skills, new responsibilities, real stretch", score: 0 },
+      { txt: "Moderately — some growth but mostly routine", score: 1 },
+      { txt: "Minimal — I'm doing the same thing I was a year ago", score: 2 },
+      { txt: "I feel I've regressed or gone stale", score: 2 }
+    ]},
+    { cat: "growth", text: "Be honest — when you think about the work itself, you feel:", opts: [
+      { txt: "Genuinely interested and often engaged", score: 0 },
+      { txt: "It's okay — some good days, some boring ones", score: 1 },
+      { txt: "Mostly checked out — going through the motions", score: 2 },
+      { txt: "I've completely lost interest in what I'm doing", score: 2 }
+    ]}
+  ];
+
+  var current = 0;
+  var answers = new Array(questions.length).fill(null);
+
+  function updateMaslow() {
+    var mv = document.getElementById('maslow-visual');
+    mv.style.display = current >= 3 ? 'block' : 'none';
+    var levels = ['py1','py2','py3','py4','py5'];
+    var cats = ['safety','safety','belonging','recognition','growth'];
+    var currentCat = questions[current] ? questions[current].cat : '';
+    levels.forEach(function(id, i) {
+      var el = document.getElementById(id);
+      if (cats[i] === currentCat) {
+        el.style.opacity = '1';
+        el.style.transform = 'scale(1.02)';
+        el.style.boxShadow = '0 0 12px rgba(255,255,255,0.15)';
+      } else {
+        el.style.opacity = '0.35';
+        el.style.transform = 'scale(1)';
+        el.style.boxShadow = 'none';
+      }
+    });
+  }
+
+  function render() {
+    var q = questions[current];
+    var pct = Math.round((current / questions.length) * 100);
+    document.getElementById('prog').style.width = pct + '%';
+    document.getElementById('q-counter').textContent = (current + 1 < 10 ? '0' : '') + (current + 1) + ' / 12';
+    document.getElementById('section-label').textContent = SECTION_LABELS[q.cat];
+    updateMaslow();
+
+    var html = '<div class="q-card">';
+    html += '<div class="q-section">' + SECTION_LABELS[q.cat] + '</div>';
+    html += '<div class="q-text">' + q.text + '</div>';
+    html += '<div class="options">';
+    q.opts.forEach(function(o, i) {
+      var sel = answers[current] === i ? ' selected' : '';
+      html += '<button class="opt-btn' + sel + '" onclick="selectOpt(' + i + ')">' + o.txt + '</button>';
+    });
+    html += '</div></div>';
+    document.getElementById('q-container').innerHTML = html;
+
+    document.getElementById('prev-btn').disabled = current === 0;
+    var nextBtn = document.getElementById('next-btn');
+    nextBtn.disabled = answers[current] === null;
+    nextBtn.textContent = current === questions.length - 1 ? 'See My Result →' : 'Next →';
+  }
+
+  function selectOpt(i) {
+    answers[current] = i;
+    render();
+    if (current < questions.length - 1) {
+      setTimeout(function() { nav(1); }, 320);
+    }
+  }
+
+  function nav(dir) {
+    if (dir === 1 && current === questions.length - 1) { showResult(); return; }
+    current = Math.max(0, Math.min(questions.length - 1, current + dir));
+    render();
+  }
+
+  function calcCat(cat) {
+    var indices = [];
+    questions.forEach(function(q, i) { if (q.cat === cat) indices.push(i); });
+    var max = indices.length * 2;
+    var got = indices.reduce(function(s, i) {
+      return s + (answers[i] !== null ? questions[i].opts[answers[i]].score : 0);
+    }, 0);
+    return max > 0 ? Math.round((got / max) * 100) : 0;
+  }
+
+  function showResult() {
+    var cats = {
+      mgmt: calcCat('mgmt'), safety: calcCat('safety'),
+      belonging: calcCat('belonging'), recognition: calcCat('recognition'), growth: calcCat('growth')
+    };
+    var total = questions.reduce(function(s, q, i) {
+      return s + (answers[i] !== null ? q.opts[answers[i]].score : 0);
+    }, 0);
+    var pct = Math.round((total / (questions.length * 2)) * 100);
+    var result = getResult(cats, pct);
+
+    document.getElementById('result-icon').textContent = result.icon;
+    document.getElementById('result-icon').style.background = result.iconBg;
+
+    var badge = document.getElementById('result-badge');
+    badge.textContent = result.badge;
+    badge.style.background = result.badgeBg;
+    badge.style.color = result.badgeColor;
+
+    document.getElementById('result-title').textContent = result.title;
+    document.getElementById('result-body').textContent = result.body;
+
+    var stepsHtml = '';
+    result.steps.forEach(function(s, i) {
+      stepsHtml += '<div class="step">';
+      stepsHtml += '<div class="step-num" style="background:' + result.stepBg + ';color:' + result.stepColor + '">' + (i+1) + '</div>';
+      stepsHtml += '<div class="step-text">' + s + '</div>';
+      stepsHtml += '</div>';
+    });
+    document.getElementById('steps-container').innerHTML = stepsHtml;
+
+    var meters = [
+      { id: 'm-mgmt', vid: 'v-mgmt', val: cats.mgmt },
+      { id: 'm-safety', vid: 'v-safety', val: cats.safety },
+      { id: 'm-belong', vid: 'v-belong', val: cats.belonging },
+      { id: 'm-recog', vid: 'v-recog', val: cats.recognition },
+      { id: 'm-growth', vid: 'v-growth', val: cats.growth }
+    ];
+    setTimeout(function() {
+      meters.forEach(function(m) {
+        document.getElementById(m.id).style.width = m.val + '%';
+        document.getElementById(m.vid).textContent = m.val + '%';
+      });
+    }, 100);
+
+    document.getElementById('quiz-view').style.display = 'none';
+    document.getElementById('result-view').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function getResult(cats, pct) {
+    if (cats.safety >= 60) {
+      return {
+        icon: '📚', iconBg: 'rgba(29,78,216,0.2)',
+        badge: 'Upskill First', badgeBg: 'rgba(29,78,216,0.2)', badgeColor: '#93c5fd',
+        stepBg: 'rgba(29,78,216,0.2)', stepColor: '#93c5fd',
+        title: "Don't quit yet — build your safety net and sharpen your edge.",
+        body: "Your financial runway is too thin to make any move safely right now. Before you plan your exit, plan your foundation. Use this period to upskill, save aggressively, and build alternatives. Leaving from a position of strength always gets you a better outcome than leaving out of desperation.",
+        steps: [
+          "Build 6 months of savings as your non-negotiable exit fund — no moves until this is done.",
+          "Identify the 1–2 skills most valued in your target role or industry and start building them now.",
+          "Start quietly networking. One coffee chat a week compounds fast."
+        ]
+      };
+    }
+    if (cats.mgmt >= 60 && cats.growth >= 55 && cats.belonging <= 70) {
+      return {
+        icon: '🔄', iconBg: 'rgba(16,185,129,0.2)',
+        badge: 'Switch Companies', badgeBg: 'rgba(16,185,129,0.2)', badgeColor: '#6ee7b7',
+        stepBg: 'rgba(16,185,129,0.2)', stepColor: '#6ee7b7',
+        title: "It's not your career — it's this company. Time to move.",
+        body: "Your scores show the problem is structural — a Theory X environment that doesn't trust, recognize, or grow its people. Your skills and drive aren't the issue; the container is wrong. The same role in a different organization could feel completely different.",
+        steps: [
+          "Refresh your resume and LinkedIn now — signal that you're open to opportunities.",
+          "Target companies specifically for culture fit, not just role fit. Ask hard questions in interviews.",
+          "Give yourself a 3-month deadline to have at least 2 active conversations with potential employers."
+        ]
+      };
+    }
+    if (cats.growth >= 65 && cats.recognition >= 55) {
+      return {
+        icon: '🚀', iconBg: 'rgba(139,92,246,0.2)',
+        badge: 'Consider Starting Up', badgeBg: 'rgba(139,92,246,0.2)', badgeColor: '#c4b5fd',
+        stepBg: 'rgba(139,92,246,0.2)', stepColor: '#c4b5fd',
+        title: "Your ceiling isn't the role — it's employment itself.",
+        body: "Your dominant signal is self-actualization frustration. You're consistently unrecognized and hitting a ceiling that no company is likely to remove. This pattern suggests you'd thrive with more autonomy, skin in the game, and direct accountability for outcomes.",
+        steps: [
+          "Before you quit, validate your idea on the side. One paying client means you have a business, not just an idea.",
+          "Set a specific financial target before you leap — minimum 6 months runway, ideally 12.",
+          "Find your tribe early. Connect with other founders. The isolation of going solo is real."
+        ]
+      };
+    }
+    if (pct <= 35) {
+      return {
+        icon: '✅', iconBg: 'rgba(16,185,129,0.15)',
+        badge: 'Stay — For Now', badgeBg: 'rgba(16,185,129,0.15)', badgeColor: '#6ee7b7',
+        stepBg: 'rgba(16,185,129,0.15)', stepColor: '#6ee7b7',
+        title: "Hold on — things are better than you might feel right now.",
+        body: "Your scores show a reasonably healthy situation. Management leans Theory Y, your safety is intact, and your core Maslow levels are mostly met. If you're feeling restless, the answer is probably internal clarity, not an external move.",
+        steps: [
+          "Have an honest conversation with your manager about growth — what does the next level actually look like?",
+          "Spend 30 minutes writing what your ideal workday looks like in 3 years. Does your current path get you there?",
+          "Start quietly building external options — not to use immediately, but to keep your market sense sharp."
+        ]
+      };
+    }
+    return {
+      icon: '🗓️', iconBg: 'rgba(245,158,11,0.15)',
+      badge: 'Plan Your Exit', badgeBg: 'rgba(245,158,11,0.15)', badgeColor: '#fcd34d',
+      stepBg: 'rgba(245,158,11,0.15)', stepColor: '#fcd34d',
+      title: "The signals are real — but exit smart, not fast.",
+      body: "Multiple signals point toward a change, but your situation doesn't yet have the urgency of a crisis — which is an advantage. A structured exit in 3–6 months with a clear destination and financial cushion will get you a far better outcome than walking out on impulse.",
+      steps: [
+        "Set a personal deadline — 'I will have made a move by [date].' Without a deadline, planning becomes procrastinating.",
+        "Get specific on what you're moving toward: a company type, a role, a business idea. Write it down.",
+        "Shore up your safety net in parallel. Every month you stay while building your next move is runway you're adding."
+      ]
+    };
+  }
+
+  function restart() {
+    current = 0;
+    answers = new Array(questions.length).fill(null);
+    document.getElementById('quiz-view').style.display = 'block';
+    document.getElementById('result-view').style.display = 'none';
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  render();
+</script>
+</body>
+</html>
